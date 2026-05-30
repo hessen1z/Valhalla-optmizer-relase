@@ -1,0 +1,45 @@
+pyinstaller ^
+ --onefile ^
+ --clean ^
+ --name VALHALLA_DEBUG ^
+ --icon "val (2).ico" ^
+ --add-data "assets;assets" ^
+ --add-data "scripts;scripts" ^
+ --add-data "manifest.json;." ^
+ --add-data "security_settings.json;." ^
+ login.py
+
+pyinstaller ^
+ --onefile ^
+ --noconsole ^
+ --clean ^
+ --name VALHALLA ^
+ --icon "val (2).ico" ^
+ --add-data "assets;assets" ^
+ --add-data "scripts;scripts" ^
+ --add-data "manifest.json;." ^
+ login.py
+
+
+pyinstaller --noconfirm --onefile --windowed ^
+--icon=assets\icon.ico ^
+--add-data "assets;assets" ^
+--add-data "scripts;scripts" ^
+--add-data "manifest.json;." ^
+--hidden-import=PySide6.QtWebEngineWidgets ^
+--hidden-import=PySide6.QtWebEngineCore ^
+--hidden-import=PySide6.QtWebEngine ^
+login.py
+
+pyinstaller --noconfirm --clean --onefile ^
+--windowed ^
+--name VALHALLA_APP ^
+--icon=assets\val.ico ^
+--add-data "assets;assets" ^
+--add-data "scripts;scripts" ^
+--add-data "manifest.json;." ^
+--hidden-import=PySide6.QtWebEngineWidgets ^
+--hidden-import=PySide6.QtWebEngineCore ^
+login.py
+
+
